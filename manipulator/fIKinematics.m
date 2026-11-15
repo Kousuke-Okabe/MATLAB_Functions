@@ -4,11 +4,8 @@ function[q, error] = fIKinematics(type,r)
 %
 %   [q, error] = fIKinematics(type,x)
 %
-%       x : ���ʒu
+%       x : [r; eta]
 %
-%       ver0.1 : �t�^���w���
-%
-%                                                       13.10.01 by OKB
 %**************************************************************************
 
 draw = 0;
@@ -141,7 +138,7 @@ switch type
         xdd = x - l3*cos(Rx) - l4*cos(eta);
         ydd = y - l3*sin(Rx) - l4*sin(eta);
 
-        k = -1;  % 1:�E��`  -1:����`
+        k = -1;  % 1:Right hand frame  -1:Left hand frame
     
         a = acos( (l(1)^2-l(2)^2+r(1)^2+r(2)^2)/(2*l(1)*sqrt(r(1)^2+r(2)^2)) );
         b = acos( (l(1)^2+l(2)^2-r(1)^2-r(2)^2)/(2*l(1)*l(2)) );
